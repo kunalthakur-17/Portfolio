@@ -5,25 +5,25 @@ export default function TestimonialsSection() {
   const testimonials = [
     {
       id: 1,
-      name: 'Sarah Johnson',
-      role: 'CEO, Tech Startup',
-      content: 'John delivered an exceptional website that exceeded our expectations. His attention to detail and professional approach made the entire process smooth.',
+      name: 'Project Stakeholder',
+      role: 'Product & Engineering',
+      content: 'Strong ownership and clear communication throughout delivery. Implemented features with attention to performance, reliability, and clean UI.',
       rating: 5,
       image: '👩‍💼',
     },
     {
       id: 2,
-      name: 'Michael Chen',
-      role: 'Product Manager, E-Commerce',
-      content: 'Outstanding work on our e-commerce platform. The performance improvements and user experience enhancements were remarkable.',
+      name: 'Engineering Team',
+      role: 'Full-Stack Delivery',
+      content: 'Delivered production-ready dashboards and workflows with secure authentication, clean state management, and smooth user experience.',
       rating: 5,
       image: '👨‍💼',
     },
     {
       id: 3,
-      name: 'Emily Rodriguez',
-      role: 'Marketing Director, SaaS',
-      content: 'Professional, responsive, and incredibly talented. John is a true expert in modern web development. Highly recommended!',
+      name: 'Client Feedback',
+      role: 'Web Applications',
+      content: 'Reliable implementation with modern React practices, reusable components, and consistent design across pages.',
       rating: 5,
       image: '👩‍🔬',
     },
@@ -58,10 +58,10 @@ export default function TestimonialsSection() {
     >
       <motion.div variants={itemVariants} className="text-center mb-12">
         <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-          Client Testimonials
+          Highlights
         </h2>
         <p className="text-gray-600 dark:text-gray-300 text-lg">
-          What my clients say about working with me
+          Project outcomes and team feedback
         </p>
       </motion.div>
 

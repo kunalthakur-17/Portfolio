@@ -10,7 +10,7 @@ export default function Navbar({ isDarkMode, toggleDarkMode }) {
 
   const navItems = [
     { label: 'Home', path: '/' },
-    { label: 'Works', path: '/#works' },
+    { label: 'Works', path: '/works' },
     { label: 'Blog', path: '/blog' },
     { label: 'Contact', path: '/contact' },
   ];
@@ -29,7 +29,7 @@ export default function Navbar({ isDarkMode, toggleDarkMode }) {
             <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-blue-700 rounded-lg flex items-center justify-center shadow-lg group-hover:shadow-blue-500/50 transition-shadow duration-300">
               <Code2 size={22} className="text-white" />
             </div>
-            <span className="hidden sm:inline font-bold text-gray-900 dark:text-white text-lg">John Dev</span>
+            <span className="hidden sm:inline font-bold text-gray-900 dark:text-white text-lg">Kunal Thakur</span>
           </Link>
 
           {/* Desktop Navigation */}

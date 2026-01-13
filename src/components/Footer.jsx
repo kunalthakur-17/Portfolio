@@ -94,7 +94,7 @@ export default function Footer() {
             variants={itemVariants}
             className="text-center text-gray-600 dark:text-gray-400 text-sm"
           >
-            Copyright © {new Date().getFullYear()} John Dev. All rights reserved.
+            Copyright © {new Date().getFullYear()} Kunal Thakur. All rights reserved.
           </motion.p>
 
           {/* Made with love */}
@@ -102,7 +102,7 @@ export default function Footer() {
             variants={itemVariants}
             className="text-center text-gray-500 dark:text-gray-500 text-xs"
           >
-            Crafted with ❤️ using React, Tailwind CSS & Framer Motion
+            Built with React, Tailwind CSS & Framer Motion
           </motion.p>
         </motion.div>
       </div>

@@ -2,6 +2,8 @@ import { motion } from 'framer-motion';
 import { Download } from 'lucide-react';
 
 export default function HeroSection() {
+  const resumeUrl = new URL('../../image/Kunal_Thakuar.docx', import.meta.url).href;
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -46,9 +48,9 @@ export default function HeroSection() {
               variants={itemVariants}
               className="text-5xl md:text-6xl font-bold text-gray-900 dark:text-white leading-tight"
             >
-              Full-Stack Developer
+              Kunal Thakur
               <br />
-              <span className="bg-gradient-to-r from-blue-600 to-blue-400 bg-clip-text text-transparent">& Creative Technologist</span>
+              <span className="bg-gradient-to-r from-blue-600 to-blue-400 bg-clip-text text-transparent">Full-Stack Developer</span>
             </motion.h1>
           </div>
 
@@ -56,8 +58,7 @@ export default function HeroSection() {
             variants={itemVariants}
             className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed max-w-lg"
           >
-            I craft beautiful, scalable web applications with modern technologies. Specialized in React, 
-            Node.js, and cloud solutions. Let's build something amazing together.
+            I build scalable dashboards and production-ready web applications with React, Redux, and modern APIs.
           </motion.p>
 
           <motion.button
@@ -65,6 +66,14 @@ export default function HeroSection() {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             className="btn-primary inline-flex items-center gap-2"
+            onClick={() => {
+              const link = document.createElement('a');
+              link.href = resumeUrl;
+              link.download = 'Kunal_Thakuar.docx';
+              document.body.appendChild(link);
+              link.click();
+              document.body.removeChild(link);
+            }}
             aria-label="Download resume"
           >
             <Download size={20} />
@@ -85,7 +94,7 @@ export default function HeroSection() {
             <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-8 border-white dark:border-gray-800 shadow-2xl">
               <img
                 src="/image/FaceApp_1688199475730_1.jpg"
-                alt="John - Creative Technologist"
+                alt="Kunal Thakur - Full-Stack Developer"
                 className="w-full h-full object-cover"
               />
             </div>

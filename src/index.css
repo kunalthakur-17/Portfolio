@@ -26,11 +26,11 @@ body.dark-mode {
 
 @layer components {
   .btn-primary {
-    @apply px-6 py-3 bg-red-500 text-white font-semibold rounded-lg transition-all duration-300 hover:bg-red-600 active:scale-95;
+    @apply px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg transition-all duration-300 hover:bg-blue-700 active:scale-95 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-950;
   }
 
   .btn-secondary {
-    @apply px-6 py-3 bg-gray-200 text-gray-800 font-semibold rounded-lg transition-all duration-300 hover:bg-gray-300;
+    @apply px-6 py-3 bg-gray-900 text-white font-semibold rounded-lg transition-all duration-300 hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 dark:bg-gray-800 dark:hover:bg-gray-700 dark:focus:ring-offset-gray-950;
   }
 
   .card {

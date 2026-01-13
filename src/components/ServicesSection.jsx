@@ -58,10 +58,10 @@ export default function ServicesSection() {
     >
       <motion.div variants={itemVariants} className="text-center mb-12">
         <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-          Services & Expertise
+          Services
         </h2>
         <p className="text-gray-600 dark:text-gray-300 text-lg max-w-2xl mx-auto">
-          Comprehensive solutions for your digital needs, from concept to deployment
+          Full-stack development, performance, and security for modern web applications
         </p>
       </motion.div>
 

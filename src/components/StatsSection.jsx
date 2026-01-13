@@ -1,26 +1,27 @@
 import { motion } from 'framer-motion';
+import { Briefcase, Calendar, Code2, LayoutDashboard } from 'lucide-react';
 
 export default function StatsSection() {
   const stats = [
     {
-      number: '50+',
-      label: 'Projects Completed',
-      icon: '🚀',
+      number: '8+',
+      label: 'Projects',
+      icon: Briefcase,
     },
     {
-      number: '100+',
-      label: 'Happy Clients',
-      icon: '😊',
+      number: '2024–2025',
+      label: 'Experience',
+      icon: Calendar,
     },
     {
-      number: '5+',
-      label: 'Years Experience',
-      icon: '⭐',
+      number: 'React + Redux',
+      label: 'Core Stack',
+      icon: Code2,
     },
     {
-      number: '99%',
-      label: 'Client Satisfaction',
-      icon: '👍',
+      number: 'Dashboards',
+      label: 'Real-time Systems',
+      icon: LayoutDashboard,
     },
   ];
 
@@ -61,7 +62,11 @@ export default function StatsSection() {
             variants={itemVariants}
             className="text-center p-6 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-gray-800 dark:to-gray-900 rounded-lg hover:shadow-lg transition-shadow duration-300"
           >
-            <div className="text-4xl mb-3">{stat.icon}</div>
+            <div className="flex justify-center mb-4">
+              <div className="w-12 h-12 rounded-xl bg-white/80 dark:bg-gray-950/30 border border-white/60 dark:border-gray-700 flex items-center justify-center">
+                <stat.icon size={22} className="text-blue-600 dark:text-blue-400" />
+              </div>
+            </div>
             <div className="text-3xl md:text-4xl font-bold text-blue-600 dark:text-blue-400 mb-2">
               {stat.number}
             </div>

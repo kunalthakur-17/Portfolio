@@ -52,20 +52,20 @@ export default function Contact() {
     {
       icon: Mail,
       label: 'Email',
-      value: 'john@example.com',
-      href: 'mailto:john@example.com',
+      value: 'kunalthakur306@gmail.com',
+      href: 'mailto:kunalthakur306@gmail.com',
     },
     {
       icon: Phone,
       label: 'Phone',
-      value: '+1 (555) 123-4567',
-      href: 'tel:+15551234567',
+      value: '+91 8278851806',
+      href: '#',
     },
     {
       icon: MapPin,
       label: 'Location',
-      value: 'San Francisco, CA',
-      href: '#',
+      value: 'Palampur, Himachal Pradesh',
+      href: 'https://www.google.com/maps/place/Palampur,+Himachal+Pradesh+176061,+India',
     },
   ];
 
@@ -80,11 +80,10 @@ export default function Contact() {
         {/* Header */}
         <motion.div variants={itemVariants} className="text-center mb-16">
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-            Let's Work Together
+            Contact
           </h1>
           <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            Have an exciting project or opportunity? I'm always interested in hearing about new challenges 
-            and collaborations. Reach out and let's create something amazing together.
+            For project inquiries, collaboration, or full-time opportunities, feel free to reach out.
           </p>
         </motion.div>
 

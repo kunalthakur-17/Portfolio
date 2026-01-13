@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { ExternalLink } from 'lucide-react';
-import { featuredWorks } from '../data/portfolio';
+import { projectWorks } from '../data/portfolio';
 
 export default function FeaturedWorks() {
   const containerVariants = {
@@ -24,6 +24,7 @@ export default function FeaturedWorks() {
 
   return (
     <motion.section
+      id="works"
       variants={containerVariants}
       initial="hidden"
       whileInView="visible"
@@ -33,62 +34,56 @@ export default function FeaturedWorks() {
       {/* Section Title */}
       <motion.div variants={itemVariants} className="mb-12">
         <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-          Featured Works
+          Project Work
         </h2>
         <p className="text-gray-600 dark:text-gray-300 text-lg">
-          Showcase of recent projects demonstrating expertise in full-stack development and modern web technologies.
+          Selected projects showcasing expertise in full-stack development and modern web technologies.
         </p>
       </motion.div>
 
       {/* Works Grid */}
-      <motion.div variants={containerVariants} className="space-y-16">
-        {featuredWorks.map((work) => (
+      <motion.div variants={containerVariants} className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {projectWorks.map((work) => (
           <motion.div
             key={work.id}
             variants={itemVariants}
-            className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start"
+            className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm hover:shadow-md transition-shadow duration-200 p-6"
           >
-            {/* Image */}
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              className="md:col-span-1 rounded-lg overflow-hidden shadow-lg"
-            >
-              <img
-                src={work.image}
-                alt={work.title}
-                className="w-full h-64 object-cover"
-              />
-            </motion.div>
-
-            {/* Content */}
-            <div className="md:col-span-2 space-y-4">
-              <div className="flex items-center gap-3">
-                <span className="inline-block bg-gray-900 dark:bg-gray-700 text-white dark:text-gray-100 px-3 py-1 rounded-full text-sm font-semibold">
-                  {work.year}
-                </span>
-                <span className="text-gray-600 dark:text-gray-400 text-sm font-medium">
-                  {work.category}
-                </span>
-              </div>
-
-              <h3 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">
+            <div className="flex items-start justify-between gap-4">
+              <h3 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white">
                 {work.title}
               </h3>
+              <span className="shrink-0 inline-block bg-gray-900 dark:bg-gray-700 text-white dark:text-gray-100 px-3 py-1 rounded-full text-sm font-semibold">
+                {work.year}
+              </span>
+            </div>
 
-              <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
-                {work.description}
-              </p>
+            <p className="mt-3 text-gray-600 dark:text-gray-300 leading-relaxed">
+              {work.description}
+            </p>
 
+            <div className="mt-4 flex flex-wrap gap-2">
+              {work.technologies.map((tech) => (
+                <span
+                  key={tech}
+                  className="inline-flex items-center rounded-full bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 px-3 py-1 text-xs font-semibold"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+
+            {work.link ? (
               <motion.a
                 href={work.link}
                 whileHover={{ x: 4 }}
-                className="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-semibold transition-colors duration-200"
+                className="mt-5 inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-semibold transition-colors duration-200"
                 aria-label={`View ${work.title} project`}
               >
                 View project
                 <ExternalLink size={18} />
               </motion.a>
-            </div>
+            ) : null}
           </motion.div>
         ))}
       </motion.div>

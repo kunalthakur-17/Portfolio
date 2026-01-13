@@ -48,6 +48,81 @@ export const featuredWorks = [
   },
 ];
 
+export const projectWorks = [
+  {
+    id: 1,
+    title: 'FitBit – Hospital Smartwatch Monitoring System',
+    year: '2025',
+    description:
+      'Developed a real-time hospital dashboard to track patient health vitals such as heart rate, steps, and water intake. Integrated live charts with WebSocket and implemented alerts for abnormal readings. Built secure patient login and automated smartwatch data sync.',
+    technologies: ['React.js', 'Redux Toolkit', 'Bootstrap', 'REST API', 'Chart.js', 'WebSocket'],
+    link: '',
+  },
+  {
+    id: 2,
+    title: 'Event Management Platform',
+    year: '2025',
+    description:
+      'Developed a platform for managing events, including wedding, corporate, and personal events. Implemented event creation, guest management, RSVP tracking, and real-time updates for organizers. Built dashboards for analytics and notifications to keep users informed.',
+    technologies: ['React.js', 'Redux-Saga', 'Bootstrap', 'REST API', 'JWT Authentication'],
+    link: '',
+  },
+  {
+    id: 3,
+    title: 'Shivaay – Advanced Admin Panel',
+    year: '2025',
+    description:
+      'Built a scalable admin platform with role-based access control, dashboards, activity logs, and data visualization charts. Optimized performance and automated report generation for admin efficiency.',
+    technologies: ['React.js', 'Redux-Saga', 'Material UI', 'REST API', 'JWT Authentication', 'Chart.js'],
+    link: '',
+  },
+  {
+    id: 4,
+    title: 'Africa Buy – Custom E-commerce Platform',
+    year: '2025',
+    description:
+      'Developed customer and admin modules with product discovery, cart/checkout, Stripe payments, AI-based recommendations, and job management features.',
+    technologies: ['React.js', 'Redux-Saga', 'Stripe', 'REST API', 'AI-based Recommendations', 'JWT Authentication'],
+    link: '',
+  },
+  {
+    id: 5,
+    title: 'StayMate – Property Rental & Booking System',
+    year: '2025',
+    description:
+      'Created a responsive platform for property listing, search, booking, and management. Implemented admin dashboards, secure authentication, and search/filter features.',
+    technologies: ['React.js', 'Redux Toolkit', 'Bootstrap', 'REST API', 'JWT Authentication'],
+    link: '',
+  },
+  {
+    id: 6,
+    title: 'BayMetal – Inventory Management System',
+    year: '2024',
+    description:
+      'Developed a full-featured inventory system with CRUD operations, real-time stock tracking, dashboards, and automated stock reconciliation.',
+    technologies: ['React.js', 'Redux Toolkit', 'Bootstrap', 'REST API'],
+    link: '',
+  },
+  {
+    id: 7,
+    title: 'Matchacha Padel – Court Booking Platform',
+    year: '2024',
+    description:
+      'Built booking flows, calendar UI, conflict handling, user profiles, and booking history for courts. Implemented admin scheduling and automated confirmations.',
+    technologies: ['React.js', 'Redux-Saga', 'Bootstrap', 'REST API', 'JWT Authentication'],
+    link: '',
+  },
+  {
+    id: 8,
+    title: 'SpiffPaper – E-Commerce Platform & Admin Dashboard',
+    year: '2024',
+    description:
+      'Developed customer and admin apps with product CRUD, bulk uploads, dashboards, search/filter functionality, and role-based access control.',
+    technologies: ['React.js', 'TypeScript', 'Redux-Saga / Redux Toolkit', 'Material UI', 'REST API'],
+    link: '',
+  },
+];
+
 export const allBlogPosts = [
   ...recentPosts,
   {

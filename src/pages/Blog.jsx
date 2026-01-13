@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { allBlogPosts } from '../data/portfolio';
 
 export default function Blog() {
@@ -66,9 +67,12 @@ export default function Blog() {
                 {post.description}
               </p>
 
-              <button className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-semibold transition-colors duration-200">
+              <Link
+                to={`/blog/${post.slug}`}
+                className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-semibold transition-colors duration-200"
+              >
                 Read more →
-              </button>
+              </Link>
             </motion.article>
           ))}
         </motion.div>
