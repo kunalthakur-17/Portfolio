@@ -1,30 +1,7 @@
 import { motion } from "framer-motion";
+import { skills } from "../data/portfolio";
 
 export default function SkillsSection() {
-  const skills = [
-    {
-      category: "Frontend",
-      items: ["React", "TypeScript", "Tailwind CSS", "Next.js", "Vue.js"],
-    },
-    {
-      category: "Backend",
-      items: ["Node.js", "Express", "MongoDB", "PostgreSQL", "Firebase"],
-    },
-    {
-      category: "Tools & DevOps",
-      items: ["Git", "Docker", "AWS", "Vercel", "GitHub Actions"],
-    },
-    {
-      category: "Design",
-      items: [
-        "Figma",
-        "UI/UX",
-        "Responsive Design",
-        "Accessibility",
-        "Animation",
-      ],
-    },
-  ];
 
   const containerVariants = {
     hidden: { opacity: 0 },

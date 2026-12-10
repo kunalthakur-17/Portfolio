@@ -3,7 +3,7 @@ import StatsSection from "../components/StatsSection";
 import SkillsSection from "../components/SkillsSection";
 import ServicesSection from "../components/ServicesSection";
 import RecentPosts from "../components/RecentPosts";
-import TestimonialsSection from "../components/TestimonialsSection";
+import ExperienceSection from "../components/ExperienceSection";
 
 export default function Home() {
   return (
@@ -28,9 +28,9 @@ export default function Home() {
       {/* Recent Posts */}
       <RecentPosts />
 
-      {/* Testimonials */}
+      {/* Experience */}
       <div className="bg-gray-50 dark:bg-gray-900 py-4">
-        <TestimonialsSection />
+        <ExperienceSection />
       </div>
     </div>
   );

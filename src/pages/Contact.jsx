@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Send } from 'lucide-react';
+import { profile } from '../data/portfolio';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -52,20 +53,20 @@ export default function Contact() {
     {
       icon: Mail,
       label: 'Email',
-      value: 'kunalthakur306@gmail.com',
-      href: 'mailto:kunalthakur306@gmail.com',
+      value: profile.email,
+      href: `mailto:${profile.email}`,
     },
     {
       icon: Phone,
       label: 'Phone',
-      value: '+91 8278851806',
-      href: '#',
+      value: profile.phone,
+      href: profile.phoneHref,
     },
     {
       icon: MapPin,
       label: 'Location',
-      value: 'Palampur, Himachal Pradesh',
-      href: 'https://www.google.com/maps/place/Palampur,+Himachal+Pradesh+176061,+India',
+      value: profile.location,
+      href: 'https://www.google.com/maps/place/Chandigarh,+India',
     },
   ];
 

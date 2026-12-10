@@ -1,33 +1,14 @@
 import { motion } from 'framer-motion';
-import { Github, Linkedin, Twitter, Instagram } from 'lucide-react';
+import { Github, Globe, Linkedin } from 'lucide-react';
+import { socialLinks } from '../data/portfolio';
+
+const iconMap = {
+  Linkedin,
+  Github,
+  Globe,
+};
 
 export default function Footer() {
-  const socialLinks = [
-    {
-      name: 'LinkedIn',
-      icon: Linkedin,
-      url: 'https://linkedin.com',
-      ariaLabel: 'Visit LinkedIn profile',
-    },
-    {
-      name: 'Twitter',
-      icon: Twitter,
-      url: 'https://twitter.com',
-      ariaLabel: 'Visit Twitter profile',
-    },
-    {
-      name: 'GitHub',
-      icon: Github,
-      url: 'https://github.com',
-      ariaLabel: 'Visit GitHub profile',
-    },
-    {
-      name: 'Instagram',
-      icon: Instagram,
-      url: 'https://instagram.com',
-      ariaLabel: 'Visit Instagram profile',
-    },
-  ];
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -67,7 +48,7 @@ export default function Footer() {
             className="flex gap-6"
           >
             {socialLinks.map((link) => {
-              const Icon = link.icon;
+              const Icon = iconMap[link.icon];
               return (
                 <motion.a
                   key={link.name}

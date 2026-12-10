@@ -1,8 +1,8 @@
 import { motion } from 'framer-motion';
-import { Download } from 'lucide-react';
+import { Download, MapPin } from 'lucide-react';
+import { profile } from '../data/portfolio';
 
 export default function HeroSection() {
-  const resumeUrl = new URL('../../image/Kunal_Thakuar.docx', import.meta.url).href;
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -48,37 +48,42 @@ export default function HeroSection() {
               variants={itemVariants}
               className="text-5xl md:text-6xl font-bold text-gray-900 dark:text-white leading-tight"
             >
-              Kunal Thakur
+              {profile.name}
               <br />
-              <span className="bg-gradient-to-r from-blue-600 to-blue-400 bg-clip-text text-transparent">Full-Stack Developer</span>
+              <span className="bg-gradient-to-r from-blue-600 to-blue-400 bg-clip-text text-transparent">{profile.title}</span>
             </motion.h1>
+            <p className="mt-3 text-sm font-semibold tracking-wide text-blue-600 dark:text-blue-400">
+              {profile.headline}
+            </p>
           </div>
 
           <motion.p
             variants={itemVariants}
             className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed max-w-lg"
           >
-            I build scalable dashboards and production-ready web applications with React, Redux, and modern APIs.
+            {profile.summary}
           </motion.p>
 
-          <motion.button
+          <motion.p
+            variants={itemVariants}
+            className="inline-flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400"
+          >
+            <MapPin size={16} />
+            {profile.location}
+          </motion.p>
+
+          <motion.a
             variants={itemVariants}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="btn-primary inline-flex items-center gap-2"
-            onClick={() => {
-              const link = document.createElement('a');
-              link.href = resumeUrl;
-              link.download = 'Kunal_Thakuar.docx';
-              document.body.appendChild(link);
-              link.click();
-              document.body.removeChild(link);
-            }}
+            href={profile.resumeUrl}
+            download={profile.resumeFileName}
+            className="btn-primary inline-flex items-center gap-2 w-fit"
             aria-label="Download resume"
           >
             <Download size={20} />
             Download Resume
-          </motion.button>
+          </motion.a>
         </motion.div>
 
         {/* Right Image */}
@@ -94,7 +99,7 @@ export default function HeroSection() {
             <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-8 border-white dark:border-gray-800 shadow-2xl">
               <img
                 src="/image/FaceApp_1688199475730_1.jpg"
-                alt="Kunal Thakur - Full-Stack Developer"
+                alt="Kunal Thakur - Software Engineer"
                 className="w-full h-full object-cover"
               />
             </div>

@@ -37,7 +37,7 @@ export default function FeaturedWorks() {
           Project Work
         </h2>
         <p className="text-gray-600 dark:text-gray-300 text-lg">
-          Selected projects showcasing expertise in full-stack development and modern web technologies.
+          Work from Hitori Tech and Rowth Tech, plus personal projects in analytics, automation, and real-time collaboration.
         </p>
       </motion.div>
 
@@ -50,9 +50,16 @@ export default function FeaturedWorks() {
             className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm hover:shadow-md transition-shadow duration-200 p-6"
           >
             <div className="flex items-start justify-between gap-4">
-              <h3 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white">
-                {work.title}
-              </h3>
+              <div>
+                <h3 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white">
+                  {work.title}
+                </h3>
+                {work.company ? (
+                  <p className="mt-1 text-sm font-semibold text-blue-600 dark:text-blue-400">
+                    {work.company}
+                  </p>
+                ) : null}
+              </div>
               <span className="shrink-0 inline-block bg-gray-900 dark:bg-gray-700 text-white dark:text-gray-100 px-3 py-1 rounded-full text-sm font-semibold">
                 {work.year}
               </span>

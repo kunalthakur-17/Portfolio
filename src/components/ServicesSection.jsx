@@ -1,31 +1,31 @@
 import { motion } from 'framer-motion';
-import { Code2, Palette, Zap, Shield } from 'lucide-react';
+import { Code2, Database, Radio, Component } from 'lucide-react';
 
 export default function ServicesSection() {
   const services = [
     {
       id: 1,
       icon: Code2,
-      title: 'Web Development',
-      description: 'Custom web applications built with modern technologies like React, Node.js, and cloud platforms.',
+      title: 'Product Frontend',
+      description: 'Production React and Next.js applications in TypeScript, from requirement analysis through deployment.',
     },
     {
       id: 2,
-      icon: Palette,
-      title: 'UI/UX Design',
-      description: 'Beautiful, intuitive user interfaces designed with accessibility and user experience in mind.',
+      icon: Database,
+      title: 'APIs & Data',
+      description: 'Python and FastAPI services, SQL data modeling, GraphQL, and REST integrations for reporting and operations.',
     },
     {
       id: 3,
-      icon: Zap,
-      title: 'Performance',
-      description: 'Optimized applications that load fast and perform smoothly across all devices.',
+      icon: Radio,
+      title: 'Real-time Systems',
+      description: 'WebSocket feeds, activity tracking, and collaboration flows that stay responsive under frequent updates.',
     },
     {
       id: 4,
-      icon: Shield,
-      title: 'Security',
-      description: 'Secure applications with best practices for data protection and user privacy.',
+      icon: Component,
+      title: 'Design Systems',
+      description: 'Typed component libraries, React Hook Form patterns, and Material UI used across multiple applications.',
     },
   ];
 
@@ -61,7 +61,7 @@ export default function ServicesSection() {
           Services
         </h2>
         <p className="text-gray-600 dark:text-gray-300 text-lg max-w-2xl mx-auto">
-          Full-stack development, performance, and security for modern web applications
+          What I build: dashboards, APIs, real-time features, and shared UI
         </p>
       </motion.div>
 

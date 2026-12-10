@@ -4,23 +4,23 @@ import { Briefcase, Calendar, Code2, LayoutDashboard } from 'lucide-react';
 export default function StatsSection() {
   const stats = [
     {
-      number: '8+',
-      label: 'Projects',
-      icon: Briefcase,
-    },
-    {
-      number: '2024–2025',
-      label: 'Experience',
+      number: '5+',
+      label: 'Years Experience',
       icon: Calendar,
     },
     {
-      number: 'React + Redux',
-      label: 'Core Stack',
+      number: '3',
+      label: 'Companies',
+      icon: Briefcase,
+    },
+    {
+      number: 'React',
+      label: 'Next.js · TypeScript',
       icon: Code2,
     },
     {
-      number: 'Dashboards',
-      label: 'Real-time Systems',
+      number: 'Python',
+      label: 'FastAPI · SQL',
       icon: LayoutDashboard,
     },
   ];
