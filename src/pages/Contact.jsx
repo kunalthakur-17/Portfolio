@@ -11,7 +11,8 @@ export default function Contact() {
     message: '',
   });
 
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState('idle');
+  const [errorMessage, setErrorMessage] = useState('');
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -21,13 +22,55 @@ export default function Contact() {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Here you would typically send the form data to a server
-    console.log('Form submitted:', formData);
-    setSubmitted(true);
-    setFormData({ name: '', email: '', subject: '', message: '' });
-    setTimeout(() => setSubmitted(false), 3000);
+    if (status === 'submitting') return;
+
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim();
+    if (!accessKey) {
+      setStatus('error');
+      setErrorMessage(
+        'Contact form is not configured yet (missing VITE_WEB3FORMS_ACCESS_KEY). Please email me directly:'
+      );
+      return;
+    }
+
+    setStatus('submitting');
+    setErrorMessage('');
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          name: formData.name,
+          email: formData.email,
+          subject: `Portfolio Contact: ${formData.subject}`,
+          message: formData.message,
+          from_name: 'Portfolio Contact Form',
+        }),
+      });
+
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.message || 'Unable to send message right now. Please try emailing directly.'
+        );
+      }
+
+      setStatus('success');
+      setFormData({ name: '', email: '', subject: '', message: '' });
+      setTimeout(() => setStatus('idle'), 5000);
+    } catch (err) {
+      setStatus('error');
+      setErrorMessage(
+        err.message || 'Failed to send message. Please email me directly.'
+      );
+    }
   };
 
   const containerVariants = {
@@ -189,18 +232,19 @@ export default function Contact() {
             {/* Submit Button */}
             <motion.button
               variants={itemVariants}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
+              whileHover={{ scale: status === 'submitting' ? 1 : 1.02 }}
+              whileTap={{ scale: status === 'submitting' ? 1 : 0.98 }}
               type="submit"
-              className="w-full btn-primary flex items-center justify-center gap-2"
+              disabled={status === 'submitting'}
+              className="w-full btn-primary flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
               aria-label="Send message"
             >
               <Send size={20} />
-              Send Message
+              {status === 'submitting' ? 'Sending...' : 'Send Message'}
             </motion.button>
 
             {/* Success Message */}
-            {submitted && (
+            {status === 'success' && (
               <motion.div
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -208,6 +252,24 @@ export default function Contact() {
                 className="p-4 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-100 rounded-lg text-center font-semibold"
               >
                 ✓ Message sent successfully! I'll get back to you soon.
+              </motion.div>
+            )}
+
+            {/* Error Message */}
+            {status === 'error' && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                className="p-4 bg-red-100 dark:bg-red-900/50 text-red-800 dark:text-red-100 rounded-lg text-center text-sm font-medium"
+              >
+                {errorMessage}{' '}
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="underline font-semibold"
+                >
+                  {profile.email}
+                </a>
               </motion.div>
             )}
           </form>
