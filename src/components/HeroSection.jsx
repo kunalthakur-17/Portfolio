@@ -98,9 +98,9 @@ export default function HeroSection() {
             {/* Profile image circle */}
             <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-8 border-white dark:border-gray-800 shadow-2xl">
               <img
-                src="/image/FaceApp_1688199475730_1.jpg"
+                src="/image/profile.jpg"
                 alt="Kunal Thakur - Software Engineer"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-top"
               />
             </div>
           </div>
